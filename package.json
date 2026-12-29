@@ -12,7 +12,7 @@
     "assets": "node scripts/extract-assets.mjs",
     "shots": "node scripts/capture-sites.mjs",
     "qr": "node scripts/gen-qr.mjs",
-    "deploy": "npm run build && npm run build:single && npm run budget && gh-pages -d dist -b gh-pages --dotfiles",
+    "deploy": "npm run build && npm run build:single && npm run budget && gh-pages -d dist -b gh-pages --dotfiles --remove \"{*,!(hrc-visit|.*)/**}\"",
     "notes": "node scripts/count-notes.ts",
     "perf": "node scripts/check-perf.mjs",
     "touch": "node scripts/check-touch.mjs",
