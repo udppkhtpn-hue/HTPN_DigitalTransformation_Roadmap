@@ -1,0 +1,276 @@
+/* The bodies a profile sheet can carry: see Profile.tsx. */
+.prof__big {
+  letter-spacing: -0.03em;
+  font-variation-settings: "wght" 650, "wdth" 100;
+  color: var(--signal);
+  font-size: 104px;
+  line-height: 1;
+}
+
+.prof__title {
+  font-variation-settings: "wght" 550, "wdth" 96;
+  color: var(--chalk);
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.prof__sub {
+  color: var(--line);
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.prof__cards {
+  gap: 56px 48px;
+  width: 1560px;
+  display: grid;
+  position: absolute;
+  top: 390px;
+  left: 200px;
+}
+
+.prof__cards--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.prof__cards--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.prof__cards--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.prof__card {
+  border-left: 2px solid var(--line);
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 26px;
+  display: flex;
+}
+
+.prof__cards--2 .prof__title {
+  font-size: 46px;
+}
+
+.prof__cards--3 .prof__big {
+  font-size: 140px;
+}
+
+.prof__bars {
+  border-bottom: 2px solid var(--line);
+  align-items: flex-end;
+  gap: 34px;
+  width: 960px;
+  height: 480px;
+  display: flex;
+  position: absolute;
+  top: 370px;
+  left: 200px;
+}
+
+.prof__col {
+  text-align: center;
+  flex: 1;
+  position: relative;
+}
+
+.prof__val {
+  font-variation-settings: "wght" 650, "wdth" 88;
+  color: var(--chalk);
+  font-size: 42px;
+  line-height: 1.25;
+}
+
+.prof__bar {
+  background: var(--line);
+  opacity: 0.5;
+  display: block;
+}
+
+.prof__bar--now {
+  opacity: 1;
+}
+
+.prof__when {
+  font-family: var(--font-mono);
+  font-size: var(--t-dim);
+  color: var(--line);
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  right: 0;
+}
+
+.prof__points {
+  flex-direction: column;
+  gap: 60px;
+  width: 530px;
+  display: flex;
+  position: absolute;
+  top: 400px;
+  left: 1230px;
+}
+
+.prof__rows {
+  flex-direction: column;
+  gap: 34px;
+  width: 1560px;
+  display: flex;
+  position: absolute;
+  top: 390px;
+  left: 200px;
+}
+
+.prof__row {
+  grid-template-columns: 350px 1fr 260px;
+  align-items: center;
+  gap: 28px;
+  display: grid;
+}
+
+.prof__name {
+  font-variation-settings: "wght" 550, "wdth" 94;
+  color: var(--chalk);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.prof__track {
+  align-items: center;
+  gap: 20px;
+  display: flex;
+}
+
+.prof__hbar {
+  background: var(--line);
+  opacity: 0.75;
+  height: 58px;
+  display: block;
+}
+
+.prof__compare {
+  width: 1560px;
+  position: absolute;
+  top: 350px;
+  left: 200px;
+}
+
+.prof__cmp {
+  border-bottom: 1px solid #7cc4f259;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  align-items: center;
+  height: 98px;
+  display: grid;
+}
+
+.prof__cmp--head {
+  height: 56px;
+  font-family: var(--font-mono);
+  font-size: var(--t-dim);
+  color: var(--line);
+}
+
+.prof__was {
+  color: var(--line);
+  font-size: 46px;
+}
+
+.prof__is {
+  font-variation-settings: "wght" 680, "wdth" 94;
+  color: var(--chalk);
+  font-size: 56px;
+}
+
+.prof__chg {
+  font-variation-settings: "wght" 620, "wdth" 94;
+  color: var(--signal);
+  font-size: 46px;
+}
+
+.prof__lists {
+  gap: 64px;
+  width: 1560px;
+  display: flex;
+  position: absolute;
+  top: 370px;
+  left: 200px;
+}
+
+.prof__list {
+  min-width: 0;
+}
+
+.hosp .prof__head {
+  border-bottom: 2px solid var(--line);
+  font-variation-settings: "wght" 650, "wdth" 94;
+  color: var(--signal);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  font-size: 42px;
+  line-height: 1.1;
+}
+
+.prof__list ul {
+  column-gap: 40px;
+}
+
+.prof__list li {
+  break-inside: avoid;
+  font-variation-settings: "wght" 450, "wdth" 94;
+  color: var(--chalk);
+  padding: 11px 0;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.prof__list--dense li {
+  padding: 4px 0;
+  font-size: 30px;
+}
+
+.prof__photos {
+  gap: 28px;
+  width: 1560px;
+  display: flex;
+  position: absolute;
+  top: 400px;
+  left: 200px;
+}
+
+.prof__photo {
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  display: flex;
+}
+
+.prof__photo img {
+  aspect-ratio: 19/14;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  width: 100%;
+}
+
+.prof__year {
+  font-family: var(--font-mono);
+  color: var(--signal);
+  margin-top: 10px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.prof__photo .prof__title {
+  font-size: 34px;
+}
+
+.hosp .prof__footer {
+  font-family: var(--font-human);
+  color: var(--chalk);
+  font-size: 48px;
+  font-style: italic;
+  line-height: 1.1;
+  position: absolute;
+  top: 850px;
+  left: 200px;
+}

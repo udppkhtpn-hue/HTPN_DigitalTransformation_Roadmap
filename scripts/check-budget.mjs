@@ -8,9 +8,10 @@ import { statSync } from 'node:fs'
 // 5.0MB once the winners went back to full colour, the firsts at 924px.
 // 5.75MB with the Oxford deck: its journey photographs, the Wound Vision and
 // patient-journey screenshots, and its new sheets.
+// 6.0MB with the HRC visit: nine photographs of the hospital and its cluster.
 // Images decode during the boot screen, not on stage, and perf is re-run
 // against the bigger file, so the limit moves rather than the pictures.
-const LIMIT = 5.75 * 1024 * 1024
+const LIMIT = 6 * 1024 * 1024
 const size = statSync('dist-single/index.html').size
 const mb = (n) => `${(n / 1024 / 1024).toFixed(2)}MB`
 

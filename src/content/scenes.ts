@@ -52,6 +52,28 @@ export type SceneId =
   | 'dbs'
   | 'workshop-reach'
   | 'deep-learning-lab'
+  | 'who-we-are'
+  | 'at-a-glance'
+  | 'bed-waiting'
+  | ProfileId
+
+/** Hospital introduction sheets that share one layout (see scenes/Profile.tsx). */
+export type ProfileId =
+  | 'history'
+  | 'vision-mission'
+  | 'objectives'
+  | 'leadership'
+  | 'bed-growth'
+  | 'services'
+  | 'facilities'
+  | 'cluster'
+  | 'outpatients'
+  | 'inpatients'
+  | 'disciplines'
+  | 'kpi'
+  | 'certificates'
+  | 'upgrades'
+  | 'paper-to-digital'
 
 export type Tone = 'chalk' | 'line' | 'signal' | 'alert'
 
@@ -426,6 +448,70 @@ export interface DeepLearningLab {
   safeguards: string[]
 }
 
+/** HRC visit: the renaming, and the services added since. */
+export interface WhoWeAre {
+  kicker: string
+  from: string
+  to: string
+  servicesHeading: string
+  services: string[]
+}
+
+/** HRC visit: four numbers. `text` is set as is; `figure` counts up. */
+export interface AtAGlance {
+  kicker: string
+  items: { text?: string; figure?: Figure; label: string }[]
+}
+
+/** HRC visit: average bed waiting time against its target. */
+export interface BedWaiting {
+  kicker: string
+  heading: string
+  bars: { when: string; minutes: number; label: string }[]
+  target: { minutes: number; label: string }
+  change: { value: string; label: string }
+  still: string
+  closer: string
+}
+
+/** Photographs of the hospital and its cluster. Keys resolve in Profile.tsx. */
+export type ProfilePhoto =
+  | 'hosp-1890'
+  | 'hosp-1984'
+  | 'hosp-htpn'
+  | 'hosp-kajang'
+  | 'kkv4-cyberjaya'
+  | 'kkv4-hsis'
+  | 'kkv4-htpn'
+  | 'kkv4-ikn'
+  | 'kkv4-putrajaya'
+
+/** The one figure, list or picture row a profile sheet carries. */
+export type ProfileBody =
+  | { kind: 'cards'; columns: 2 | 3 | 4; items: { big?: string; title: string; sub?: string }[] }
+  | {
+      kind: 'bars'
+      bars: { when: string; value: number; label: string }[]
+      points: { big: string; text: string }[]
+    }
+  | { kind: 'rows'; rows: { name: string; value: number; label: string; note: string }[] }
+  | {
+      kind: 'compare'
+      from: string
+      to: string
+      rows: { name: string; from: string; to: string; change: string }[]
+    }
+  | { kind: 'lists'; lists: { head: string; columns?: number; items: string[] }[] }
+  | { kind: 'photos'; items: { photo: ProfilePhoto; when?: string; caption: string }[] }
+
+/** HRC visit: one sheet of the hospital introduction. */
+export interface Profile {
+  kicker: string
+  heading: string
+  body: ProfileBody
+  footer?: string
+}
+
 export interface LessonAndClose {
   before: string
   strike: string
@@ -435,6 +521,9 @@ export interface LessonAndClose {
   thanks: string
   codes: { label: string; url: string }[]
 }
+
+/** One member per id, so sceneContent() can still look each one up by name. */
+type ProfileScene = { [K in ProfileId]: Base & { id: K; content: Profile } }[ProfileId]
 
 export type Scene =
   | (Base & { id: 'cold-open'; content: ColdOpen })
@@ -462,6 +551,10 @@ export type Scene =
   | (Base & { id: 'dbs'; content: Dbs })
   | (Base & { id: 'workshop-reach'; content: WorkshopReach })
   | (Base & { id: 'deep-learning-lab'; content: DeepLearningLab })
+  | (Base & { id: 'who-we-are'; content: WhoWeAre })
+  | (Base & { id: 'at-a-glance'; content: AtAGlance })
+  | (Base & { id: 'bed-waiting'; content: BedWaiting })
+  | ProfileScene
 
 // ─── The talk ───────────────────────────────────────────────────────────────
 
@@ -1612,8 +1705,578 @@ const DEEP_LEARNING_LAB: Scene = {
   notes: `In October 2026 we launched a Deep Learning Lab. Its first product is Wound Vision: computer vision that helps catch a wound earlier and grade it consistently. There are two arms. Diabetic foot ulcer, with Professor Sanjay Kinra and Professor Poppy Mallinson at the London School of Hygiene and Tropical Medicine. And pressure injury, under a collaboration grant with UPM, UiTM and RayaTech. The safeguards come first: it runs on the device, no identifiable photographs, it supports the clinician and never replaces them, and it stays under evaluation until the validation is done.`,
 }
 
+// ─── Hospital Rehabilitasi Cheras visit: introducing the hospital ───────────
+
+const WHO_WE_ARE: Scene = {
+  id: 'who-we-are',
+  sheet: 'S-00',
+  title: 'Who we are',
+  steps: 2,
+  moment: 0,
+  seconds: 30,
+  script: null,
+  content: {
+    kicker: 'Renamed by HRH the Sultan of Selangor · 13 February 2025',
+    from: 'Hospital Kajang',
+    to: 'Hospital Tengku Permaisuri Norashikin',
+    servicesHeading: 'Clinical services added',
+    services: ['Paediatric surgery', 'Respiratory medicine', 'Speech therapy'],
+  },
+  notes: `First, a short introduction to our hospital. Many of you will know us as Hospital Kajang. Today we are Hospital Tengku Permaisuri Norashikin, or HTPN. His Royal Highness the Sultan of Selangor gave us the new name on 13 February 2025. The name is new, and so are some of the services behind it: paediatric surgery, respiratory medicine and speech therapy.`,
+}
+
+const AT_A_GLANCE: Scene = {
+  id: 'at-a-glance',
+  sheet: 'S-00',
+  title: 'The hospital at a glance',
+  steps: 1,
+  moment: 0,
+  seconds: 45,
+  script: null,
+  content: {
+    kicker: 'HTPN in four numbers',
+    items: [
+      { text: '1889', label: 'the year we were founded, on 16 hectares' },
+      { figure: { value: 658, tone: 'signal' }, label: 'official beds' },
+      {
+        figure: { value: 1406, tone: 'signal' },
+        label: 'clinical staff, 113 of them specialists',
+      },
+      {
+        figure: { value: 500, suffix: '+', tone: 'signal' },
+        label: 'births a month in the new Women & Children Centre',
+      },
+    ],
+  },
+  notes: `Our hospital in four numbers. We were founded in 1889, and we stand on sixteen hectares. We have 658 official beds. We have 1,406 clinical staff, and 113 of them are specialists. And in the new Women and Child Centre, more than five hundred babies are born every month.`,
+}
+
+const BED_WAITING: Scene = {
+  id: 'bed-waiting',
+  sheet: 'S-00',
+  title: 'The pressure we face',
+  steps: 2,
+  moment: 0,
+  seconds: 40,
+  script: null,
+  content: {
+    kicker: 'Average bed waiting time, minutes',
+    heading: 'How long a patient waits for a bed',
+    bars: [
+      { when: '2024', minutes: 473, label: '473' },
+      { when: '2025', minutes: 805, label: '805' },
+      { when: 'Jan–Jun 2026', minutes: 505.68, label: '505.68' },
+    ],
+    target: { minutes: 480, label: 'Target ≤ 480' },
+    change: { value: '−37%', label: 'from 2025 to the first half of 2026' },
+    still: 'Better, and still above the target.',
+    closer: 'This is the pressure our digital work has to answer.',
+  },
+  notes: `This is the pressure we live with. In 2024 a patient waited 473 minutes on average for a bed, just inside the target of 480. In 2025 that rose to 805 minutes. In the first half of this year it came down to about 506: better, but still above the target. This is the pressure our digital work has to answer.`,
+}
+
+const PROFILE: ProfileScene[] = [
+  {
+    id: 'history',
+    sheet: 'S-00',
+    title: 'Our history',
+    steps: 1,
+    moment: 0,
+    seconds: 60,
+    script: null,
+    content: {
+      kicker: '1889 – today',
+      heading: 'From wooden wards to a new tower',
+      body: {
+        kind: 'photos',
+        items: [
+          { photo: 'hosp-1890', when: '1890', caption: 'The first hospital buildings' },
+          { photo: 'hosp-1984', when: '1984', caption: 'Hospital Daerah Kajang' },
+          { photo: 'hosp-kajang', when: 'Before 2025', caption: 'Hospital Kajang' },
+          {
+            photo: 'hosp-htpn',
+            when: '2025',
+            caption: 'Hospital Tengku Permaisuri Norashikin',
+          },
+        ],
+      },
+    },
+    notes: `We were founded in 1889. These are our wooden buildings in 1890. By 1984 we were the Kajang District Hospital. Then came the Hospital Kajang many of you remember, and today, HTPN with its new Women and Children Centre.`,
+  },
+  {
+    id: 'vision-mission',
+    sheet: 'S-00',
+    title: 'Vision and mission',
+    steps: 1,
+    moment: 0,
+    seconds: 40,
+    script: null,
+    content: {
+      kicker: 'What we stand for',
+      heading: 'Quality health care for all',
+      body: {
+        kind: 'cards',
+        columns: 2,
+        items: [
+          { big: 'Vision', title: 'To make HTPN a centre of excellence for holistic care.' },
+          {
+            big: 'Mission',
+            title: 'To provide efficient, quality services through a caring culture, professionalism and teamwork, in a safe environment.',
+          },
+        ],
+      },
+    },
+    notes: `Our vision is to be a centre of excellence for holistic care. Our mission is efficient, quality service, delivered with a caring culture, professionalism and teamwork, in a safe environment.`,
+  },
+  {
+    id: 'objectives',
+    sheet: 'S-00',
+    title: 'Objectives and quality policy',
+    steps: 1,
+    moment: 0,
+    seconds: 45,
+    script: null,
+    content: {
+      kicker: 'How we hold ourselves to it',
+      heading: 'Five objectives, four commitments',
+      body: {
+        kind: 'lists',
+        lists: [
+          {
+            head: 'Objectives',
+            items: [
+              'Professional care that meets patients’ needs',
+              'Services in line with current standards',
+              'Skills built through continuous training',
+              'Delivery strengthened by continuous monitoring',
+              'A comfortable, safe place for patients and staff',
+            ],
+          },
+          {
+            head: 'Quality policy',
+            items: [
+              'Efficient, quality and safe care',
+              'High professionalism, clear communication, teamwork',
+              'Meeting patients’ needs within our current means',
+              'Continuous improvement of our quality system',
+            ],
+          },
+        ],
+      },
+    },
+    notes: `We have five objectives and four quality commitments. The thread through all of them is continuous training, continuous monitoring and continuous improvement. Keep that in mind, because it is exactly what our digital work is built on.`,
+  },
+  {
+    id: 'leadership',
+    sheet: 'S-00',
+    title: 'Our leadership',
+    steps: 1,
+    moment: 0,
+    seconds: 40,
+    script: null,
+    content: {
+      kicker: 'Top management',
+      heading: 'Who leads the hospital',
+      body: {
+        kind: 'cards',
+        columns: 2,
+        items: [
+          {
+            title: 'Dr Hj Muhd Siv Azhar Merican bin Abdullah',
+            sub: 'Hospital Director · since March 2023',
+          },
+          {
+            title: 'Dr Ferwahn Fairis bin Ab Karim',
+            sub: 'Deputy Director (Medical) I · since December 2026',
+          },
+          {
+            title: 'Dr Naim bin Abdul Malek',
+            sub: 'Deputy Director (Medical) II · since December 2026',
+          },
+          {
+            title: 'Pn Uma a/p Annamalai',
+            sub: 'Deputy Director (Management) · since July 2025',
+          },
+        ],
+      },
+    },
+    notes: `Our hospital is led by our Director, Dr Siv Azhar, supported by three deputies: two medical, and one for management.`,
+  },
+  {
+    id: 'bed-growth',
+    sheet: 'S-00',
+    title: 'How we have grown',
+    steps: 1,
+    moment: 0,
+    seconds: 50,
+    script: null,
+    content: {
+      kicker: 'Official beds',
+      heading: 'From 250 beds to 658',
+      body: {
+        kind: 'bars',
+        bars: [
+          { when: '1970s', value: 250, label: '250' },
+          { when: '2019', value: 326, label: '326' },
+          { when: '2021', value: 346, label: '346' },
+          { when: '2024', value: 386, label: '386' },
+          { when: '2026', value: 658, label: '658' },
+        ],
+        points: [
+          { big: '+272', text: 'beds with the Women & Children Centre' },
+          { big: '14', text: 'labour rooms and 6 operating theatres in the new centre' },
+        ],
+      },
+    },
+    notes: `In the 1970s we had 250 beds. By 2024 we had 386. Then the Women and Children Centre added 272 more, to reach 658, with fourteen labour rooms and six operating theatres. That is a seventy percent jump in two years.`,
+  },
+  {
+    id: 'services',
+    sheet: 'S-00',
+    title: 'What we offer',
+    steps: 1,
+    moment: 0,
+    seconds: 55,
+    script: null,
+    content: {
+      kicker: 'Scope of services',
+      heading: '21 specialties under one roof',
+      body: {
+        kind: 'lists',
+        lists: [
+          {
+            head: 'Specialties',
+            columns: 2,
+            items: [
+              'General medicine',
+              'Respiratory medicine',
+              'General surgery',
+              'Paediatric surgery',
+              'Emergency & trauma',
+              'Orthopaedics',
+              'Paediatric orthopaedics',
+              'Obstetrics & gynaecology',
+              'Anaesthesia',
+              'Paediatrics',
+              'Pathology',
+              'Radiology',
+              'Psychiatry',
+              'Forensics',
+              'Nephrology',
+              'Endocrinology',
+              'Infectious disease',
+              'Rehabilitation medicine',
+              'Oral & maxillofacial surgery',
+              'Paediatric dentistry',
+              'Special care dentistry',
+            ],
+          },
+          {
+            head: 'Through our cluster',
+            items: [
+              'Dermatology',
+              'Urology',
+              'Ophthalmology',
+              'Otorhinolaryngology',
+              'Plastic surgery',
+            ],
+          },
+          {
+            head: 'Therapy and support',
+            items: [
+              'Physiotherapy',
+              'Occupational therapy',
+              'Speech therapy',
+              'Psychology',
+              'Counselling',
+              'Medical social work',
+              'Dietetics',
+              'Pharmacy',
+            ],
+          },
+        ],
+      },
+    },
+    notes: `We run twenty-one specialties ourselves, and that includes rehabilitation medicine, which matters to today's conversation. Dermatology, urology, eye, ENT and plastic surgery come to us through our cluster hospitals. And behind them is a full therapy team: physiotherapy, occupational therapy, speech therapy, psychology and more.`,
+  },
+  {
+    id: 'facilities',
+    sheet: 'S-00',
+    title: 'Our facilities',
+    steps: 1,
+    moment: 0,
+    seconds: 45,
+    script: null,
+    content: {
+      kicker: 'Main building and Women & Children Centre',
+      heading: 'What we work with',
+      body: {
+        kind: 'cards',
+        columns: 4,
+        items: [
+          { big: '10', title: 'operating theatres', sub: '4 main · 6 WCC' },
+          { big: '14', title: 'labour rooms', sub: 'all in WCC' },
+          { big: '28', title: 'day-care places', sub: '12 main · 16 WCC' },
+          { big: '25', title: 'haemodialysis machines' },
+          { big: '2', title: 'CT scanners', sub: '1 main · 1 WCC' },
+          { big: '1', title: 'mammogram', sub: 'main building' },
+          { big: '11', title: 'ambulances' },
+        ],
+      },
+    },
+    notes: `Across the two buildings we have ten operating theatres, fourteen labour rooms, twenty-eight day-care places, twenty-five haemodialysis machines, two CT scanners, one mammogram and eleven ambulances.`,
+  },
+  {
+    id: 'cluster',
+    sheet: 'S-00',
+    title: 'Klang Valley Cluster 4',
+    steps: 1,
+    moment: 0,
+    seconds: 45,
+    script: null,
+    content: {
+      kicker: 'Established 2023 · led by Hospital Sultan Idris Shah',
+      heading: 'Five hospitals, shared resources',
+      body: {
+        kind: 'photos',
+        items: [
+          { photo: 'kkv4-hsis', when: 'Lead', caption: 'Hospital Sultan Idris Shah' },
+          { photo: 'kkv4-htpn', caption: 'HTPN, Kajang' },
+          { photo: 'kkv4-cyberjaya', caption: 'Hospital Cyberjaya' },
+          { photo: 'kkv4-ikn', caption: 'Institut Kanser Negara' },
+          { photo: 'kkv4-putrajaya', caption: 'Hospital Putrajaya' },
+        ],
+      },
+    },
+    notes: `We don't work alone. Since 2023 we have been part of Klang Valley Cluster 4, led by Hospital Sultan Idris Shah, with Cyberjaya, the National Cancer Institute and Putrajaya. The purpose is simple: share resources and coordinate services around what patients need.`,
+  },
+  {
+    id: 'outpatients',
+    sheet: 'S-00',
+    title: 'Outpatient demand',
+    steps: 1,
+    moment: 0,
+    seconds: 50,
+    script: null,
+    content: {
+      kicker: 'Outpatient attendances a year',
+      heading: 'Up 54% in five years',
+      body: {
+        kind: 'bars',
+        bars: [
+          { when: '2021', value: 159395, label: '159,395' },
+          { when: '2022', value: 201740, label: '201,740' },
+          { when: '2023', value: 211074, label: '211,074' },
+          { when: '2024', value: 216607, label: '216,607' },
+          { when: '2025', value: 245722, label: '245,722' },
+        ],
+        points: [
+          { big: '109,318', text: 'emergency & trauma visits in 2025, up from 68,524 in 2021' },
+          { big: '20,693', text: 'psychiatry visits in 2025, up from 11,483 in 2021' },
+        ],
+      },
+    },
+    notes: `Demand keeps climbing. Outpatient attendances went from about 159,000 in 2021 to nearly 246,000 in 2025, up fifty-four percent. Emergency is the busiest, at more than 109,000. And psychiatry has almost doubled.`,
+  },
+  {
+    id: 'inpatients',
+    sheet: 'S-00',
+    title: 'Inpatient demand',
+    steps: 1,
+    moment: 0,
+    seconds: 55,
+    script: null,
+    content: {
+      kicker: 'January – June, year on year',
+      heading: 'More patients, fuller beds',
+      body: {
+        kind: 'compare',
+        from: '2025',
+        to: '2026',
+        rows: [
+          { name: 'Admissions', from: '17,377', to: '19,875', change: '+14%' },
+          { name: 'Bed occupancy', from: '77.57%', to: '87.83%', change: '+10 points' },
+          { name: 'Operations', from: '2,743', to: '3,699', change: '+35%' },
+          { name: 'Births', from: '2,681', to: '3,117', change: '+16%' },
+          { name: 'Average stay', from: '3.55 days', to: '3.61 days', change: 'steady' },
+        ],
+      },
+    },
+    notes: `Compare the first half of last year with the first half of this year. Admissions are up fourteen percent. Bed occupancy went from 78 to 88 percent. Operations are up thirty-five percent, and births sixteen percent. The average stay has held steady at 3.6 days, so we are treating more patients without keeping them longer.`,
+  },
+  {
+    id: 'disciplines',
+    sheet: 'S-00',
+    title: 'Where the pressure sits',
+    steps: 1,
+    moment: 0,
+    seconds: 45,
+    script: null,
+    content: {
+      kicker: 'Admissions by discipline · January – June 2026',
+      heading: 'Five disciplines carry most of the load',
+      body: {
+        kind: 'rows',
+        rows: [
+          { name: 'General medicine', value: 5386, label: '5,386', note: '90% occupied' },
+          { name: 'Obstetrics', value: 3995, label: '3,995', note: '91% occupied' },
+          { name: 'Paediatrics', value: 3409, label: '3,409', note: '99.9% occupied' },
+          { name: 'Neonatology', value: 2411, label: '2,411', note: '97% occupied' },
+          { name: 'General surgery', value: 1557, label: '1,557', note: '91% occupied' },
+        ],
+      },
+    },
+    notes: `This is where the pressure sits. General medicine admitted more than five thousand patients in six months. Obstetrics, paediatrics, neonatology and general surgery follow. Every one of them is at ninety percent occupancy or more, and paediatrics is effectively full.`,
+  },
+  {
+    id: 'kpi',
+    sheet: 'S-00',
+    title: 'How we perform',
+    steps: 1,
+    moment: 0,
+    seconds: 50,
+    script: null,
+    content: {
+      kicker: 'Key performance indicators · January – June 2026',
+      heading: '60 of 68 indicators achieved',
+      body: {
+        kind: 'cards',
+        columns: 3,
+        items: [
+          { big: '43/47', title: 'Clinical service quality', sub: 'CLiSQI · 91.49%' },
+          { big: '13/14', title: 'Hospital accountability', sub: 'HPIA · 92.86%' },
+          { big: '4/7', title: 'State health director', sub: 'PKN / TPKN · 57.14%' },
+        ],
+      },
+      footer: 'The shortfall that keeps recurring: bed waiting time.',
+    },
+    notes: `We measure ourselves on sixty-eight indicators, and we met sixty of them in the first half of this year. Clinical quality is at ninety-one percent. Where we fall short, one problem keeps appearing: how long a patient waits for a bed.`,
+  },
+  {
+    id: 'certificates',
+    sheet: 'S-00',
+    title: 'Recognition',
+    steps: 1,
+    moment: 0,
+    seconds: 40,
+    script: null,
+    content: {
+      kicker: 'Certificates and programmes',
+      heading: 'Standards we are certified against',
+      body: {
+        kind: 'cards',
+        columns: 4,
+        items: [
+          { title: 'MS ISO 9001', sub: '2023 – 2026' },
+          { title: 'HACCP / GMP / MeSTI', sub: '2024 – 2027' },
+          { title: 'BeSS / Trust My Catering', sub: '2024 – 2027' },
+          { title: 'Halal', sub: '2024 – 2026' },
+          { title: 'Pain Free Hospital', sub: '2024 – 2028' },
+          { title: 'Energy Management, 3 stars', sub: '2025 – 2027' },
+          { title: 'Hospital Mesra Ibadah', sub: '2022 – 2025' },
+          { title: 'Baby-Friendly Hospital', sub: '2026 – 2028' },
+        ],
+      },
+    },
+    notes: `These are the standards we have been certified against, from ISO quality management to food safety, pain-free care, energy management and baby-friendly status.`,
+  },
+  {
+    id: 'upgrades',
+    sheet: 'S-00',
+    title: 'Upgrade works',
+    steps: 1,
+    moment: 0,
+    seconds: 50,
+    script: null,
+    content: {
+      kicker: 'Engineering projects 2026',
+      heading: 'Renewing an old campus',
+      body: {
+        kind: 'lists',
+        lists: [
+          {
+            head: '5 completed',
+            items: [
+              'Specialist Clinic 2',
+              'Emergency & trauma roof',
+              'Haematology laboratory',
+              'Pharmacy enforcement store',
+              'Staff quarters, phase 1',
+            ],
+          },
+          {
+            head: '3 under way',
+            items: [
+              'Air handling for the TPN room',
+              'Staff quarters, phase 2',
+              'Asbestos roof replacement',
+            ],
+          },
+          {
+            head: '3 to come',
+            items: [
+              'Wards 1, 2, 3, 4, 7 and 8: contract award',
+              'Medical gas system: planning',
+              'Fire safety system: planning',
+            ],
+          },
+        ],
+      },
+    },
+    notes: `While we build digitally, we are also renewing the physical campus. Five projects are completed, three are under way, one is at the contract stage, the refurbishment of six wards, and two more are being planned: medical gas and fire safety.`,
+  },
+  {
+    id: 'paper-to-digital',
+    sheet: 'S-00',
+    title: 'From paper to digital',
+    steps: 1,
+    moment: 0,
+    seconds: 45,
+    script: null,
+    content: {
+      kicker: 'Women & Children Centre · from 2024',
+      heading: 'SSPAI replaces the manual record',
+      body: {
+        kind: 'lists',
+        lists: [
+          {
+            head: 'Paper records',
+            items: ['Paper files', 'Hard to find', 'Slower to process', 'Need storage space'],
+          },
+          {
+            head: 'SSPAI',
+            items: [
+              'Quick, easy access',
+              'More accurate and secure',
+              'Supports quality care',
+              'More efficient management',
+            ],
+          },
+        ],
+      },
+      footer: 'The rest of the hospital needed an answer too.',
+    },
+    notes: `One more change brings us to today's story. From 2024 the Women and Children Centre began using SSPAI, a patient information system, in place of the manual record. The rest of the hospital needed an answer too. That is where our digital journey begins.`,
+  },
+]
+
+const profile = (id: ProfileId): Scene => PROFILE.find((s) => s.id === id)!
+
 /** Oxford's own figures where they have moved on since the EDLP talk. */
 function oxfordOverride(s: Scene): Scene {
+  if (s.id === 'cold-open') {
+    return {
+      ...s,
+      content: {
+        ...s.content,
+        title: 'HRC Visit',
+        subtitle: 'Built From Within · HTPN Digital Roadmap 2025–2028',
+        lines: ['A public hospital.', '137 years old.', 'No vendor to wait for.'],
+      },
+      script: null,
+      notes: s.notes.replace('a hundred and thirty-five years old', 'a hundred and thirty-seven years old'),
+    }
+  }
   if (s.id === 'results') {
     return {
       ...s,
@@ -1681,9 +2344,30 @@ const renumber = (list: Scene[]): Scene[] =>
 
 const edlp = (id: SceneId) => oxfordOverride(EDLP_SCENES.find((s) => s.id === id)!)
 
-/** The EDLP order, with Oxford's four sheets set beside the ones they expand. */
+/**
+ * The EDLP order, with Oxford's four sheets set beside the ones they expand.
+ * For the Hospital Rehabilitasi Cheras visit it opens with the hospital itself.
+ */
 const OXFORD_SCENES: Scene[] = renumber([
   edlp('cold-open'),
+  WHO_WE_ARE,
+  profile('history'),
+  profile('vision-mission'),
+  profile('objectives'),
+  profile('leadership'),
+  AT_A_GLANCE,
+  profile('bed-growth'),
+  profile('services'),
+  profile('facilities'),
+  profile('cluster'),
+  profile('outpatients'),
+  profile('inpatients'),
+  profile('disciplines'),
+  profile('kpi'),
+  BED_WAITING,
+  profile('certificates'),
+  profile('upgrades'),
+  profile('paper-to-digital'),
   edlp('three-forces'),
   JOURNEY,
   edlp('how-we-led-it'),

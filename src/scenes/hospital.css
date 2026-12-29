@@ -1,0 +1,224 @@
+/* The hospital introduction, shared by its sheets (HRC visit). */
+.hosp {
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.hosp p,
+.hosp h2,
+.hosp ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hosp__kicker,
+.hosp__label {
+  font-family: var(--font-mono);
+  font-size: var(--t-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hosp__kicker {
+  color: var(--signal);
+  position: absolute;
+  top: 176px;
+  left: 200px;
+}
+
+.hosp__label {
+  color: var(--line);
+}
+
+.hosp__building {
+  opacity: 0.16;
+  position: absolute;
+  inset: 0;
+}
+
+.hosp__from {
+  font-size: var(--t-sub);
+  font-variation-settings: "wght" 500, "wdth" 90;
+  color: var(--line);
+  line-height: 1;
+  position: absolute;
+  top: 268px;
+  left: 200px;
+}
+
+.hosp__to {
+  letter-spacing: -0.02em;
+  font-variation-settings: "wght" 700, "wdth" 96;
+  width: 1500px;
+  color: var(--chalk);
+  font-size: 128px;
+  line-height: 1;
+  position: absolute;
+  top: 370px;
+  left: 200px;
+}
+
+.hosp__services {
+  width: 1560px;
+  position: absolute;
+  top: 700px;
+  left: 200px;
+}
+
+.hosp__services ul {
+  gap: 40px;
+  margin-top: 24px;
+  display: flex;
+}
+
+.hosp__services li {
+  border-left: 2px solid var(--signal);
+  font-size: var(--t-body);
+  font-variation-settings: "wght" 600, "wdth" 94;
+  color: var(--chalk);
+  flex: 1;
+  padding: 4px 0 4px 26px;
+  line-height: 1.15;
+}
+
+.hosp__figures {
+  grid-template-columns: 1fr 1fr;
+  gap: 60px 80px;
+  width: 1560px;
+  display: grid;
+  position: absolute;
+  top: 270px;
+  left: 200px;
+}
+
+.hosp__figures li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  display: flex;
+}
+
+.hosp__num {
+  letter-spacing: -0.03em;
+  font-variation-settings: "wght" 600, "wdth" 110;
+  color: var(--signal);
+  font-size: 180px;
+  line-height: 0.95;
+}
+
+.hosp__num--text {
+  color: var(--chalk);
+}
+
+.hosp__num-label {
+  font-variation-settings: "wght" 450, "wdth" 96;
+  color: var(--chalk);
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.hosp__head {
+  font-size: var(--t-sub);
+  letter-spacing: -0.015em;
+  font-variation-settings: "wght" 640, "wdth" 96;
+  color: var(--chalk);
+  line-height: 1.04;
+  position: absolute;
+  top: 222px;
+  left: 200px;
+}
+
+.hosp__chart {
+  border-bottom: 2px solid var(--line);
+  align-items: flex-end;
+  gap: 60px;
+  width: 860px;
+  height: 480px;
+  display: flex;
+  position: absolute;
+  top: 380px;
+  left: 200px;
+}
+
+.hosp__col {
+  width: 190px;
+  position: relative;
+}
+
+.hosp__min {
+  text-align: center;
+  font-variation-settings: "wght" 650, "wdth" 92;
+  color: var(--chalk);
+  margin-bottom: 8px;
+  font-size: 52px;
+  line-height: 1;
+  display: block;
+}
+
+.hosp__bar {
+  background: var(--line);
+  opacity: 0.55;
+  display: block;
+}
+
+.hosp__bar--now {
+  opacity: 1;
+}
+
+.hosp__when {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--t-dim);
+  color: var(--line);
+  white-space: nowrap;
+  position: absolute;
+  top: calc(100% + 16px);
+  left: -30px;
+  right: -30px;
+}
+
+.hosp__target {
+  border-top: 3px dashed var(--chalk);
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.hosp__target span {
+  text-align: right;
+  width: 120px;
+  font-family: var(--font-mono);
+  font-size: var(--t-dim);
+  color: var(--chalk);
+  line-height: 1.15;
+  position: absolute;
+  bottom: 10px;
+  right: 0;
+}
+
+.hosp__read {
+  flex-direction: column;
+  gap: 14px;
+  width: 620px;
+  display: flex;
+  position: absolute;
+  top: 380px;
+  left: 1140px;
+}
+
+.hosp__still {
+  color: var(--line);
+  margin-top: 24px;
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.hosp__closer {
+  font-family: var(--font-human);
+  color: var(--chalk);
+  font-size: 50px;
+  font-style: italic;
+  line-height: 1.1;
+}

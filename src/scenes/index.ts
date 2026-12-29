@@ -26,6 +26,10 @@ import { Byod } from './Byod.tsx'
 import { Dbs } from './Dbs.tsx'
 import { WorkshopReach } from './WorkshopReach.tsx'
 import { DeepLearningLab } from './DeepLearningLab.tsx'
+import { WhoWeAre } from './WhoWeAre.tsx'
+import { AtAGlance } from './AtAGlance.tsx'
+import { BedWaiting } from './BedWaiting.tsx'
+import { profileSheet } from './Profile.tsx'
 
 export interface SceneProps {
   step: number
@@ -62,4 +66,22 @@ export const SCENE_COMPONENTS: Record<SceneId, ComponentType<SceneProps>> = {
   dbs: Dbs,
   'workshop-reach': WorkshopReach,
   'deep-learning-lab': DeepLearningLab,
+  'who-we-are': WhoWeAre,
+  'at-a-glance': AtAGlance,
+  'bed-waiting': BedWaiting,
+  history: profileSheet('history'),
+  'vision-mission': profileSheet('vision-mission'),
+  objectives: profileSheet('objectives'),
+  leadership: profileSheet('leadership'),
+  'bed-growth': profileSheet('bed-growth'),
+  services: profileSheet('services'),
+  facilities: profileSheet('facilities'),
+  cluster: profileSheet('cluster'),
+  outpatients: profileSheet('outpatients'),
+  inpatients: profileSheet('inpatients'),
+  disciplines: profileSheet('disciplines'),
+  kpi: profileSheet('kpi'),
+  certificates: profileSheet('certificates'),
+  upgrades: profileSheet('upgrades'),
+  'paper-to-digital': profileSheet('paper-to-digital'),
 }
