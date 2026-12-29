@@ -59,7 +59,7 @@ and measures frame pacing at 4× CPU throttle.
 | `npm run qr` | regenerates the QR path data |
 | `npm run notes` | word count and pacing of the spoken script |
 | `npm run perf` | frame budget check |
-| `npm run deploy` | builds, checks the budget, publishes `dist/` to `gh-pages` |
+| `npm run deploy` | builds, checks the budget, publishes `dist/` to `gh-pages`; leaves the separate `/hrc-visit/` deck there alone |
 
 `npm run assets` needs the original deck. It looks in `~/Downloads` by default;
 override with `PPTX=/path/to/deck.pptx npm run assets`.
